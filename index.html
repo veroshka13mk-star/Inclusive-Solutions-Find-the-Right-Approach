@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#eaf7f5">
+<title>Майстерня інклюзивних рішень</title>
+<style>
+:root{
+  --ink:#183b46;--muted:#617b82;--teal:#168b89;--teal-dark:#116d70;
+  --mint:#dff4ed;--sky:#e7f3fb;--green:#3a9b76;--line:#dcebe8;
+  --white:#fff;--shadow:0 18px 50px rgba(25,78,82,.10);
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);
+background:radial-gradient(circle at 8% 5%,#dff4ef 0,transparent 28%),radial-gradient(circle at 92% 12%,#e5f2fc 0,transparent 30%),#f6fbfa}
+button{font:inherit}
+.shell{width:min(960px,calc(100% - 32px));margin:0 auto;padding:28px 0 44px}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.01em}
+.brand-mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#20a6a0,#69c49b);display:grid;place-items:center;color:#fff;font-size:22px;box-shadow:0 8px 18px #168b8930}
+.badge{font-size:12px;font-weight:700;color:var(--teal-dark);background:#e4f5f1;border:1px solid #cbe9e1;padding:8px 12px;border-radius:99px}
+.panel{background:rgba(255,255,255,.94);border:1px solid #e5efed;border-radius:28px;box-shadow:var(--shadow);overflow:hidden}
+.hero{padding:clamp(26px,6vw,58px);position:relative}
+.hero:after{content:"";position:absolute;width:210px;height:210px;border-radius:50%;background:#e9f7f3;right:-75px;top:-85px;z-index:0}
+.hero-content{position:relative;z-index:1}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;color:var(--teal-dark);font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+h1{font-size:clamp(32px,6vw,54px);line-height:1.08;letter-spacing:-.04em;margin:18px 0 16px;max-width:690px}
+.lead{font-size:clamp(16px,2.3vw,19px);line-height:1.65;color:var(--muted);max-width:690px;margin:0}
+.hero-art{display:flex;gap:10px;flex-wrap:wrap;margin:30px 0 28px}
+.art-chip{display:flex;align-items:center;gap:9px;background:#f1f9f7;border:1px solid #e0efeb;border-radius:16px;padding:11px 14px;font-size:14px;font-weight:650}
+.art-chip span{font-size:20px}
+.primary,.secondary{border:0;border-radius:14px;padding:14px 22px;font-weight:800;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s}
+.primary{background:linear-gradient(135deg,var(--teal),#36a985);color:white;box-shadow:0 9px 20px #168b8930}
+.primary:hover{transform:translateY(-2px);box-shadow:0 12px 24px #168b893b}
+.secondary{background:#edf6f4;color:var(--teal-dark);border:1px solid #d7eae5}
+button:focus-visible{outline:3px solid #f2b84b;outline-offset:3px}
+.note{font-size:13px;color:var(--muted);margin-top:15px}
+.game{padding:clamp(20px,4vw,38px)}
+.game-head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:18px}
+.progress-copy{font-size:13px;font-weight:800;color:var(--teal-dark)}
+.score-pill{background:#f0f8f6;border:1px solid var(--line);padding:8px 12px;border-radius:99px;font-size:13px;font-weight:800;white-space:nowrap}
+.progress-track{height:9px;background:#edf3f2;border-radius:99px;overflow:hidden;margin-bottom:28px}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#168b89,#69c49b);border-radius:99px;transition:width .35s}
+.scene-label{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:#64908b;font-weight:850}
+h2{font-size:clamp(24px,4vw,34px);line-height:1.2;letter-spacing:-.025em;margin:10px 0 12px}
+.scenario{font-size:16px;line-height:1.7;color:#526f76;margin:0 0 24px;max-width:780px}
+.prompt{font-weight:800;margin:0 0 13px}
+.answers{display:grid;gap:11px}
+.answer{width:100%;display:flex;align-items:flex-start;gap:13px;text-align:left;background:#fff;border:1.5px solid #dceae7;border-radius:16px;padding:15px 16px;color:var(--ink);cursor:pointer;line-height:1.5;transition:border .18s,background .18s,transform .18s}
+.answer:hover:not(:disabled){border-color:#70bdb0;background:#f7fcfa;transform:translateY(-1px)}
+.answer:disabled{cursor:default;opacity:1}
+.letter{flex:0 0 29px;height:29px;border-radius:10px;display:grid;place-items:center;background:#edf6f4;color:var(--teal-dark);font-weight:850;font-size:13px}
+.answer.correct{border-color:#48a87f;background:#effaf3}
+.answer.correct .letter{background:#d5f0df;color:#23764f}
+.answer.wrong{border-color:#e1a18e;background:#fff6f2}
+.answer.wrong .letter{background:#fbe3da;color:#a34c37}
+.feedback{margin-top:18px;border-radius:16px;padding:16px 18px;line-height:1.6;border:1px solid var(--line);background:#f4faf8}
+.feedback.good{background:#effaf3;border-color:#ccebd7}
+.feedback.try{background:#fff8f3;border-color:#f1ddd1}
+.feedback strong{display:block;margin-bottom:4px}
+.controls{display:flex;justify-content:flex-end;margin-top:22px}
+.hidden{display:none!important}
+.result{text-align:center;padding:clamp(28px,6vw,56px)}
+.result-icon{width:86px;height:86px;margin:0 auto 20px;border-radius:28px;background:linear-gradient(145deg,#dff4ed,#e6f3fb);display:grid;place-items:center;font-size:42px}
+.result h2{margin-bottom:10px}
+.result-score{font-size:clamp(40px,8vw,64px);font-weight:900;color:var(--teal-dark);letter-spacing:-.05em;margin:14px 0}
+.result p{color:var(--muted);line-height:1.65;max-width:600px;margin:0 auto 22px}
+.result-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.footer{text-align:center;color:#789096;font-size:12px;margin-top:18px}
+@media(max-width:560px){
+ .shell{width:min(100% - 20px,960px);padding-top:16px}
+ .topline{margin-bottom:15px}.brand{font-size:13px}.brand-mark{width:36px;height:36px}
+ .badge{font-size:11px;padding:7px 9px}
+ .panel{border-radius:22px}
+ .hero-art{gap:8px}.art-chip{font-size:12px;padding:9px 10px}
+ .game-head{align-items:flex-start}.answer{padding:13px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="topline">
+    <div class="brand"><div class="brand-mark" aria-hidden="true">🧩</div><span>Майстерня інклюзивних рішень</span></div>
+    <div class="badge">Педагогічний практикум</div>
+  </header>
+
+  <section id="start" class="panel hero">
+    <div class="hero-content">
+      <div class="eyebrow">✦ Інтерактивний тренажер для педагогів</div>
+      <h1>Знайди правильний підхід</h1>
+      <p class="lead">П’ять ситуацій із практики інклюзивного навчання. Обирайте педагогічні рішення, отримуйте пояснення та перевіряйте, як можна підтримати дитину з урахуванням її індивідуальних потреб.</p>
+      <div class="hero-art" aria-label="Теми практикуму">
+        <div class="art-chip"><span>🌱</span> Індивідуальний підхід</div>
+        <div class="art-chip"><span>🤝</span> Командна взаємодія</div>
+        <div class="art-chip"><span>💚</span> Підтримка дитини</div>
+      </div>
+      <button id="startBtn" class="primary">Розпочати гру <span aria-hidden="true">→</span></button>
+      <p class="note">5 ситуацій · приблизно 3–5 хвилин · можна пройти повторно</p>
+    </div>
+  </section>
+
+  <section id="game" class="panel game hidden" aria-live="polite">
+    <div class="game-head">
+      <div class="progress-copy" id="progressText">СИТУАЦІЯ 1 ІЗ 5</div>
+      <div class="score-pill" id="scoreText">⭐ 0 балів</div>
+    </div>
+    <div class="progress-track" role="progressbar" aria-label="Прогрес гри" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="progressBar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="scene-label" id="sceneLabel">Ситуація 01</div>
+    <h2 id="questionTitle"></h2>
+    <p class="scenario" id="scenarioText"></p>
+    <p class="prompt">Як найкраще діяти педагогу?</p>
+    <div class="answers" id="answers"></div>
+    <div id="feedback" class="feedback hidden" role="status" aria-live="polite"></div>
+    <div class="controls">
+      <button id="nextBtn" class="primary hidden">Наступна ситуація →</button>
+    </div>
+  </section>
+
+  <section id="result" class="panel result hidden" aria-live="polite">
+    <div class="result-icon" aria-hidden="true">🌿</div>
+    <div class="eyebrow">Практикум завершено</div>
+    <h2 id="resultTitle">Ваш результат</h2>
+    <div class="result-score" id="finalScore">0 / 5</div>
+    <p id="resultMessage"></p>
+    <div class="result-actions">
+      <button id="restartBtn" class="primary">Пройти ще раз ↻</button>
+      <button id="backBtn" class="secondary">На початок</button>
+    </div>
+  </section>
+  <footer class="footer">Навчальний матеріал для професійного обговорення. Рішення в реальній практиці добирають з урахуванням індивідуальних потреб дитини.</footer>
+</main>
+
+<script>
+const situations = [
+  {
+    title: "Дитині потрібен додатковий час",
+    text: "Під час самостійної роботи більшість класу вже завершує завдання, а один учень продовжує працювати. Він уважно виконує кожен крок, але потребує більше часу. Як підтримати його участь у спільному уроці?",
+    answers: [
+      "Попросити дитину швидше працювати, щоб вона не відставала від класу.",
+      "Зменшити обсяг або розбити завдання на посильні етапи й надати додатковий час відповідно до потреб дитини.",
+      "Виконати завдання замість дитини, щоб вона встигла разом з усіма.",
+      "Запропонувати дитині не виконувати це завдання."
+    ],
+    correct: 1,
+    why: "Гнучкий темп і поділ завдання на зрозумілі етапи допомагають зберегти участь дитини в навчанні та підтримують її самостійність. Обсяг і спосіб виконання варто узгоджувати з актуальними можливостями та освітніми цілями."
+  },
+  {
+    title: "Коли складно взаємодіяти з однокласниками",
+    text: "Під час групової роботи учень тримається осторонь і не долучається до обговорення. Інші діти вже розподілили ролі. Педагог хоче підтримати взаємодію, не примушуючи дитину до спілкування.",
+    answers: [
+      "Наполягти, щоб дитина негайно виступила перед усією групою.",
+      "Дозволити однокласникам повністю не залучати її до спільної роботи.",
+      "Запропонувати зрозумілу роль відповідно до інтересів і можливостей дитини та поступово підтримувати взаємодію.",
+      "Пересадити дитину окремо, щоб група могла швидше завершити завдання."
+    ],
+    correct: 2,
+    why: "Посильна й зрозуміла роль створює безпечну можливість долучитися до спільної діяльності. Варто враховувати інтереси дитини, її спосіб комунікації та не вимагати взаємодії через примус."
+  },
+  {
+    title: "Інструкцію потрібно зробити зрозумілішою",
+    text: "Після усного пояснення учні починають виконувати завдання, але один школяр розгубився й не знає, з чого почати. Усна інструкція для нього виявилася складною.",
+    answers: [
+      "Повторити ту саму інструкцію голосніше й швидше.",
+      "Сказати дитині подивитися, що роблять інші, і самостійно здогадатися.",
+      "Надати коротку покрокову інструкцію та, за потреби, додати зразок, схему або візуальні підказки.",
+      "Забрати завдання, щоб не створювати дитині труднощів."
+    ],
+    correct: 2,
+    why: "Короткі послідовні кроки, зразок або візуальна опора можуть зробити завдання доступнішим. Важливо перевірити, чи зрозуміла дитина інструкцію, і підібрати формат підтримки саме для неї."
+  },
+  {
+    title: "Емоції під час уроку",
+    text: "Після зміни завдання учень засмутився, відсунув зошит і відмовляється продовжувати роботу. Педагог помічає напруження й прагне допомогти дитині відновити відчуття безпеки.",
+    answers: [
+      "Публічно зробити зауваження, щоб дитина зрозуміла неприпустимість такої поведінки.",
+      "Спокійно звернутися до дитини, з'ясувати, що може допомогти, запропонувати паузу або зрозумілий вибір і повернутися до завдання поступово.",
+      "Ігнорувати стан дитини та продовжувати пояснення для всього класу.",
+      "Одразу вимагати завершити завдання без перерви."
+    ],
+    correct: 1,
+    why: "Спокійна реакція, пауза та передбачуваний вибір допомагають знизити напруження. Варто з'ясувати можливі причини ситуації й діяти відповідно до індивідуального плану підтримки дитини."
+  },
+  {
+    title: "Сила команди підтримки",
+    text: "Педагог помітив, що звичний спосіб подачі матеріалу не допомагає учневі повноцінно долучатися до уроку. Потрібно узгодити подальші кроки з асистентом учителя, батьками та фахівцями супроводу.",
+    answers: [
+      "Самостійно змінити всі умови навчання, не обговорюючи це з іншими учасниками.",
+      "Попросити асистента повністю відповідати за навчання цієї дитини.",
+      "Обговорити спостереження й потреби дитини з командою та батьками, узгодити спільні дії й надалі оцінювати їхню ефективність.",
+      "Не змінювати підхід, доки труднощі не зникнуть самі."
+    ],
+    correct: 2,
+    why: "Узгоджена командна робота допомагає побачити ситуацію з різних боків і забезпечити послідовну підтримку. Важливо дотримуватися партнерства з родиною, розподіляти ролі та спиратися на потреби й сильні сторони дитини."
+  }
+];
+
+let current = 0;
+let score = 0;
+let locked = false;
+
+const startScreen = document.getElementById("start");
+const gameScreen = document.getElementById("game");
+const resultScreen = document.getElementById("result");
+const answersEl = document.getElementById("answers");
+const feedbackEl = document.getElementById("feedback");
+const nextBtn = document.getElementById("nextBtn");
+
+function showScreen(screen){
+  [startScreen, gameScreen, resultScreen].forEach(s => s.classList.add("hidden"));
+  screen.classList.remove("hidden");
+}
+function startGame(){
+  current = 0; score = 0; locked = false;
+  showScreen(gameScreen);
+  renderQuestion();
+}
+function renderQuestion(){
+  locked = false;
+  const item = situations[current];
+  document.getElementById("progressText").textContent = `СИТУАЦІЯ ${current + 1} ІЗ ${situations.length}`;
+  document.getElementById("scoreText").textContent = `⭐ ${score} ${score === 1 ? "бал" : "балів"}`;
+  document.getElementById("progressFill").style.width = `${(current / situations.length) * 100}%`;
+  document.getElementById("progressBar").setAttribute("aria-valuenow", String(current));
+  document.getElementById("sceneLabel").textContent = `Ситуація ${String(current + 1).padStart(2,"0")}`;
+  document.getElementById("questionTitle").textContent = item.title;
+  document.getElementById("scenarioText").textContent = item.text;
+  answersEl.innerHTML = "";
+  feedbackEl.className = "feedback hidden";
+  feedbackEl.textContent = "";
+  nextBtn.classList.add("hidden");
+  item.answers.forEach((answer, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "answer";
+    button.innerHTML = `<span class="letter">${String.fromCharCode(А_CODE + index)}</span><span></span>`;
+    button.querySelector("span:last-child").textContent = answer;
+    button.addEventListener("click", () => chooseAnswer(index));
+    answersEl.appendChild(button);
+  });
+}
+const А_CODE = "А".charCodeAt(0);
+function chooseAnswer(index){
+  if(locked) return;
+  locked = true;
+  const item = situations[current];
+  const buttons = [...answersEl.querySelectorAll("button")];
+  buttons.forEach((button, i) => {
+    button.disabled = true;
+    if(i === item.correct) button.classList.add("correct");
+    if(i === index && index !== item.correct) button.classList.add("wrong");
+  });
+  const isCorrect = index === item.correct;
+  if(isCorrect) score++;
+  feedbackEl.className = `feedback ${isCorrect ? "good" : "try"}`;
+  const heading = document.createElement("strong");
+  heading.textContent = isCorrect ? "✓ Чудове рішення! Відповідь правильна." : "Є над чим поміркувати. Найдоречніший варіант підсвічено зеленим.";
+  const explanation = document.createElement("span");
+  explanation.textContent = item.why;
+  feedbackEl.replaceChildren(heading, explanation);
+  feedbackEl.classList.remove("hidden");
+  document.getElementById("scoreText").textContent = `⭐ ${score} ${score === 1 ? "бал" : "балів"}`;
+  nextBtn.textContent = current === situations.length - 1 ? "Переглянути результат →" : "Наступна ситуація →";
+  nextBtn.classList.remove("hidden");
+}
+function finishGame(){
+  document.getElementById("progressFill").style.width = "100%";
+  document.getElementById("progressBar").setAttribute("aria-valuenow", "5");
+  document.getElementById("finalScore").textContent = `${score} / ${situations.length}`;
+  let title, message, icon;
+  if(score === 5){
+    title = "Ви майстерно знаходите рішення!";
+    message = "Ви уважно враховуєте індивідуальні потреби дитини, підтримуєте її участь і цінуєте командну взаємодію. Продовжуйте ділитися такими підходами з колегами.";
+    icon = "🏆";
+  } else if(score >= 3){
+    title = "У вас уже є хороша основа!";
+    message = "Ви впевнено орієнтуєтеся в багатьох педагогічних ситуаціях. Перегляньте пояснення до відповідей і використовуйте їх як ідеї для професійного обговорення.";
+    icon = "🌱";
+  } else {
+    title = "Кожне рішення починається з розуміння";
+    message = "Цей практикум — нагода поміркувати над різними способами підтримки. Ознайомтеся з матеріалами «Майстерні інклюзивних рішень» і спробуйте пройти гру ще раз.";
+    icon = "💡";
+  }
+  document.querySelector(".result-icon").textContent = icon;
+  document.getElementById("resultTitle").textContent = title;
+  document.getElementById("resultMessage").textContent = message;
+  showScreen(resultScreen);
+}
+document.getElementById("startBtn").addEventListener("click", startGame);
+nextBtn.addEventListener("click", () => {
+  if(current < situations.length - 1){ current++; renderQuestion(); }
+  else finishGame();
+});
+document.getElementById("restartBtn").addEventListener("click", startGame);
+document.getElementById("backBtn").addEventListener("click", () => showScreen(startScreen));
+</script>
+</body>
+</html>
